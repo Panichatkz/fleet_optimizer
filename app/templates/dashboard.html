@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Executive Portal</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #F4F6F7; padding: 20px; color: #2C3E50; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .selector-box { background: #EAEDED; padding: 20px; border-radius: 8px; margin-bottom: 25px; display: flex; gap: 20px; align-items: center; }
+        select { padding: 10px; border-radius: 6px; border: 1px solid #BDC3C7; width: 340px; }
+        .btn { background: #2ECC71; color: white; border: none; padding: 11px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+        .grid-split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .card { background: #FDFEFE; border: 1px solid #E5E7E9; padding: 25px; border-radius: 8px; border-top: 5px solid #3498DB; }
+        .metric-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #F2F4F4; font-size: 14px; }
+    </style>
+    <script>
+        function triggerComparisonLookup() {
+            const runA = document.getElementById("run_a_select").value;
+            const runB = document.getElementById("run_b_select").value;
+            window.location.href = `/dashboard?base_id=${runA}&compare_id=${runB}`;
+        }
+    </script>
+</head>
+<body>
+<div class="container">
+    <h2>📊 Fleet Operations: Executive Dashboard</h2>
+    <div class="selector-box">
+        <div>
+            <label><b>Baseline Run Log:</b></label><br>
+            <select id="run_a_select">
+                {% for run in all_runs %}
+                <option value="{{ run['id'] }}" {% if run['id'] == base_id %}selected{% endif %}>Run: {{ run['date'] }} (Cost: KES {{ run['cost'] }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label><b>Comparison Target Log:</b></label><br>
+            <select id="run_b_select">
+                {% for run in all_runs %}
+                <option value="{{ run['id'] }}" {% if run['id'] == compare_id %}selected{% endif %}>Run: {{ run['date'] }} (Cost: KES {{ run['cost'] }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div><button class="btn" onclick="triggerComparisonLookup()">Compare</button></div>
+    </div>
+    <div class="grid-split">
+        <div class="card">
+            <h3>📅 Baseline Performance</h3>
+            <div class="metric-row"><span>Run ID:</span><strong>{{ data_a['id'] }}</strong></div>
+            <div class="metric-row"><span>Total Mileage:</span><strong>{{ data_a['distance'] }} KM</strong></div>
+            <div class="metric-row"><span>Fuel Consumption:</span><strong>⛽ {{ data_a['fuel_liters'] }} L</strong></div>
+            <div class="metric-row"><span>Gross Cost:</span><strong style="color:#C0392B;">KES {{ data_a['total_cost'] }}</strong></div>
+        </div>
+        <div class="card" style="border-top-color:#2ECC71;">
+            <h3>📅 Comparison Performance</h3>
+            <div class="metric-row"><span>Run ID:</span><strong>{{ data_b['id'] }}</strong></div>
+            <div class="metric-row"><span>Total Mileage:</span><strong>{{ data_b['distance'] }} KM</strong></div>
+            <div class="metric-row"><span>Fuel Consumption:</span><strong>⛽ {{ data_b['fuel_liters'] }} L</strong></div>
+            <div class="metric-row"><span>Gross Cost:</span><strong style="color:#C0392B;">KES {{ data_b['total_cost'] }}</strong></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

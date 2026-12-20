@@ -1,3 +1,22 @@
+# fleet-optimizer
+**Constrained Multi-Vehicle Routing & Simulated Annealing Metaheuristic Engine**
+
+### Overview
+`fleet-optimizer` solves the **Capacitated Vehicle Routing Problem (CVRP)** across multi-stop commercial logistics networks. Built with **FastAPI, Pandas, and Folium**, the engine optimizes route assignments under hard operational constraints (vehicle capacity, distance thresholds, and delivery windows) using a custom **Simulated Annealing** solver.
+
+### Optimization & Alignment Relevance
+* **Explicit Objective & Constraint Modeling:** Balances competing cost terms (total distance, fleet utilization, penalty weights for constraint violations)—directly illustrating how subtle objective misspecifications shift solver behavior.
+* **Stochastic Search & Cooling Schedules:** Implements configurable temperature decay and neighborhood perturbation operators to escape local optima without violating hard feasibility bounds.
+* **Interactive Geospatial Verification:** Generates Folium route visualizations alongside summary convergence metrics so human operators can inspect and validate solver outputs before deployment.
+
+### Quickstart
+```bash
+git clone https://github.com
+cd fleet-optimizer
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
 # Commercial Fleet Routing & Optimization SaaS Engine (PoC)
 
 An enterprise-grade capacity-constrained logistics engine built with **FastAPI**, **Pandas**, and **Folium** that solves multi-vehicle routing problems using **Simulated Annealing** metaheuristic optimization models.
